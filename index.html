@@ -140,6 +140,9 @@ a{color:inherit}
 .edu small{display:block;color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--chip);border:1px solid var(--chipb)}
+.note .lead{font-size:16px;color:var(--ink)}
+.more{padding:7px 14px;border-radius:999px;border:1px solid var(--blue);color:var(--ice);font-weight:600;font-size:13px}
+@media(max-width:760px){.note{padding:16px 18px 20px}.note h2{font-size:24px}.note .role{margin-bottom:10px;font-size:13px}.note p{font-size:14px}}
 </style>
       <div class="wb" id="notesbody"></div>
     </section>
@@ -216,6 +219,7 @@ a{color:inherit}
       fHint: 'Steady es el primero. Aquí irán entrando los siguientes proyectos.',
       cover: 'portada ilustrada', locale: 'es-ES',
       role: 'Frontend · QA · soporte técnico · Calafell y Barcelona',
+      short: 'Hago apps y las pruebo hasta que no se rompen.', more: 'Leer más', less: 'Leer menos',
       p1: 'Llevo unos tres años trabajando en desarrollo frontend con React y TypeScript, escribiendo tests antes que código y organizando el trabajo en Jira con Kanban.',
       p2: 'Vengo de sistemas y redes, así que también me siento cómoda con el soporte técnico y con cualquier cosa que haya que instalar, configurar o arreglar. Ahora busco puestos de QA, soporte técnico o desarrollo.',
       p3: 'Fuera de la pantalla me encontrarás en el gym, en la montaña o encima de la moto.',
@@ -238,6 +242,7 @@ a{color:inherit}
       fHint: 'Steady is the first one. New projects will land here.',
       cover: 'illustrated cover', locale: 'en-GB',
       role: 'Frontend · QA · tech support · Calafell and Barcelona',
+      short: 'I build apps and test them until they stop breaking.', more: 'Read more', less: 'Read less',
       p1: "I've spent about three years working in frontend development with React and TypeScript, writing tests before code and organising work in Jira with Kanban.",
       p2: "I come from systems and networking, so I'm also comfortable with tech support and anything that needs installing, configuring or fixing. I'm now looking for QA, tech support or development roles.",
       p3: "Away from the screen you'll find me at the gym, in the mountains or on my motorbike.",
@@ -288,8 +293,11 @@ a{color:inherit}
     ? `<video src="${esc(v.src)}" muted playsinline loop ${play ? 'autoplay' : 'preload="metadata"'}></video>`
     : `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(${160 + (i % 3 - 1) * 12} 90) scale(${1.15 + i * .06}) translate(-160 -90)">${art[c.id](++uid)}</g></svg>`;
 
+  let notesFull = !mobile();
   const drawNotes = () => {
-    $('notesbody').innerHTML = `<div class="note"><h2 class="disp">Lucía Lozano</h2><p class="role">${t('role')}</p>
+    const head = `<div class="note"><h2 class="disp">Lucía Lozano</h2><p class="role">${t('role')}</p>`;
+    if (!notesFull) { $('notesbody').innerHTML = head + `<p class="lead">${t('short')}</p><button class="more" data-more>${t('more')}</button></div>`; return; }
+    $('notesbody').innerHTML = head + `
       <p>${t('p1')}</p><p>${t('p2')}</p><p>${t('p3')}</p>
       <h3>${t('hEdu')}</h3>
       <ul class="edu">
@@ -300,8 +308,9 @@ a{color:inherit}
       <h3>${t('hSkills')}</h3>
       <div class="chips">${['React', 'Angular', 'TypeScript', 'CSS', 'TDD', 'Jest', 'Jira', 'Kanban', t('net'), t('support'), 'DaVinci Resolve'].map(s => `<span>${s}</span>`).join('')}</div>
       <h3>${t('hLang')}</h3>
-      <div class="chips">${t('langs').map(s => `<span>${s}</span>`).join('')}</div></div>`;
+      <div class="chips">${t('langs').map(s => `<span>${s}</span>`).join('')}</div>${mobile() ? `<p style="margin-top:16px"><button class="more" data-more>${t('less')}</button></p>` : ''}</div>`;
   };
+  $('notesbody').addEventListener('click', e => { if (e.target.closest('[data-more]')) { notesFull = !notesFull; drawNotes(); $('notesbody').scrollTop = 0; } });
 
   const drawChat = () => {
     $('msgsbody').innerHTML = `<div class="chat"><div class="who">${t('now')}</div>
@@ -485,8 +494,7 @@ a{color:inherit}
   place();
   let lastW = innerWidth;
   addEventListener('resize', () => { if (Math.abs(innerWidth - lastW) > 80) { lastW = innerWidth; place(); } });
-  openW('finder');
-  openW('notes');
+  if (!mobile()) { openW('finder'); openW('notes'); }
 }
 </script>
 </body>
