@@ -71,17 +71,17 @@ a{color:inherit}
     <section class="win" id="w-finder" data-win="finder" data-app="Finder" hidden>
       <div class="tb"><div class="dots"><button class="x" aria-label="Cerrar"><svg viewBox="0 0 8 8"><path d="M1 1l6 6M7 1 1 7" stroke="#400" stroke-width="1.4"/></svg></button><button class="m" aria-label="Minimizar"><svg viewBox="0 0 8 8"><path d="M1 4h6" stroke="#420" stroke-width="1.4"/></svg></button></div><span class="ttl">Proyectos de Lu</span></div>
 <style>
-.fnd{display:grid;grid-template-columns:150px minmax(0,1fr);height:100%}
+.fnd{display:grid;grid-template-columns:118px minmax(0,1fr);height:100%}
 .side{background:#080c15;border-right:1px solid var(--line);padding:12px 8px;font-size:13px}
 .side b{display:block;color:var(--mut);font-size:12px;font-weight:600;padding:6px 8px}
 .side button{display:flex;width:100%;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;text-align:left}
 .side button:hover{background:#121b2c}
 .side button.on{background:#16264a}
 .side i{width:8px;height:8px;border-radius:2px;background:var(--c)}
-.files{padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;align-content:start}
-.file{display:grid;justify-items:center;gap:6px;padding:10px 4px;border-radius:10px;text-align:center;font-size:13px}
+.files{padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;align-content:start}
+.file{display:grid;justify-items:center;gap:4px;padding:8px 4px;border-radius:10px;text-align:center;font-size:13px}
 .file:hover{background:#121b2c}
-.file svg{width:62px;height:62px}
+.file svg{width:50px;height:50px}
 .file small{display:block;color:var(--mut);font-size:12px}
 .fhint{grid-column:1/-1;color:var(--mut);font-size:13px;margin:4px 0 0}
 </style>
@@ -308,9 +308,9 @@ a{color:inherit}
     const sh = Math.min(H - 110, 760), sw = 400;
     set('steady', Math.max(140, W - sw - Math.max(40, W * .07)), 18, sw, sh);
     const room = Math.max(420, W - sw - 260);
-    set('finder', 140, 40, Math.min(580, room), Math.min(400, H - 160));
+    set('finder', 140, 40, 470, Math.min(330, H - 160));
     set('videos', 180, 90, Math.min(660, room + 40), Math.min(440, H - 150));
-    set('notes', 200, 60, Math.min(560, room), Math.min(H - 140, 560));
+    set('notes', Math.max(200, Math.min(660, W - 560 - 40)), 80, Math.min(540, W - 240), Math.min(H - 160, 560));
     set('msgs', 240, 120, Math.min(380, room), Math.min(H - 180, 440));
   };
 
@@ -408,6 +408,7 @@ a{color:inherit}
   let lastW = innerWidth;
   addEventListener('resize', () => { if (Math.abs(innerWidth - lastW) > 80) { lastW = innerWidth; place(); } });
   openW('finder');
+  openW('notes');
   dockState();
 }
 </script>
