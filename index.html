@@ -146,7 +146,8 @@ a{color:inherit}
 .bub.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-left-radius:18px;border-bottom-right-radius:5px}
 .chat .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .chat .links a{padding:8px 14px;border-radius:999px;border:1px solid #1d3157;text-decoration:none;font-weight:600}
-.chat .links a:hover{background:#16264a}
+.chat .links a:hover,.chat .links .copy:hover{background:#16264a}
+.chat .links .copy{padding:8px 14px;border-radius:999px;border:1px solid var(--blue);color:var(--ice);font-weight:600}
 .chat .rep{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:4px}
 .chat .rep button{padding:6px 12px;border-radius:999px;border:1px solid var(--blue);color:var(--ice);font-size:13px}
 </style>
@@ -215,7 +216,7 @@ a{color:inherit}
   };
 
   /* ---------- Content ---------- */
-  const IG = 'https://www.instagram.com/52byluu', TT = 'https://www.tiktok.com/@52byluu';
+  const IG = 'https://www.instagram.com/52byluu', TT = 'https://www.tiktok.com/@52byluu', MAIL = 'lucialozanomontes53@gmail.com';
   const art = {
     gym: u => `<defs><linearGradient id="gv${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a86c0"/><stop offset="1" stop-color="#06121f"/></linearGradient></defs><rect width="320" height="180" fill="url(#gv${u})"/><rect x="40" y="86" width="240" height="9" rx="4.5" fill="#fff" opacity=".9"/><rect x="58" y="58" width="22" height="64" rx="5" fill="#fff" opacity=".8"/><rect x="240" y="58" width="22" height="64" rx="5" fill="#fff" opacity=".8"/><rect x="84" y="68" width="12" height="44" rx="4" fill="#fff" opacity=".55"/><rect x="224" y="68" width="12" height="44" rx="4" fill="#fff" opacity=".55"/>`,
     montana: u => `<defs><linearGradient id="gm${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a78b8"/><stop offset="1" stop-color="#0a1a33"/></linearGradient></defs><rect width="320" height="180" fill="url(#gm${u})"/><circle cx="236" cy="48" r="16" fill="#cfe0f5" opacity=".85"/><path d="M0 150 70 70 110 112 160 52 230 130 270 96 320 140V180H0z" fill="#1c3f6b"/><path d="M150 64 160 52 172 66 164 64 158 70z" fill="#e9f1fb"/><path d="M0 168 60 122 120 158 190 110 260 156 320 128V180H0z" fill="#0b2140"/><path d="M0 180 80 150 170 176 250 148 320 170V180z" fill="#050d1c"/>`,
@@ -251,11 +252,13 @@ a{color:inherit}
   const CHAT = (cls) => `<div class="chat ${cls || ''}"><div class="who">Lu · ahora</div>
     <div class="bub">hola! soy lu</div>
     <div class="bub">hago apps, las pruebo hasta que no se rompen y grabo lo que hago fuera de la pantalla</div>
-    <div class="bub">si quieres hablar de trabajo, colaboraciones o vídeos, escríbeme por aquí</div>
-    <div class="links"><a href="${IG}">Instagram @52byluu</a><a href="${TT}">TikTok</a></div>
+    <div class="bub">si quieres hablar de trabajo, colaboraciones o vídeos, escríbeme al correo o por redes</div>
+    <div class="links"><a href="mailto:${MAIL}">${MAIL}</a><button class="copy" data-copy="${MAIL}">Copiar correo</button><a href="${IG}">Instagram @52byluu</a><a href="${TT}">TikTok</a></div>
     <div class="rep" data-rep><button data-say="¿qué estás buscando?">¿qué estás buscando?</button><button data-say="enséñame steady">enséñame steady</button></div></div>`;
   const ANSWERS = {'¿qué estás buscando?': 'puestos de QA, soporte técnico o desarrollo frontend. me encanta encontrar fallos antes que nadie', 'enséñame steady': 'te la abro: es mi app de finanzas, y es la de verdad'};
   const chatClick = e => {
+    const cp = e.target.closest('[data-copy]');
+    if (cp) { navigator.clipboard.writeText(cp.dataset.copy).then(() => { cp.textContent = 'Copiado'; setTimeout(() => cp.textContent = 'Copiar correo', 1600); }).catch(() => { cp.textContent = cp.dataset.copy; }); return; }
     const b = e.target.closest('[data-say]'); if (!b) return;
     const box = b.closest('.chat'), q = b.dataset.say;
     b.remove();
@@ -404,7 +407,7 @@ a{color:inherit}
   place();
   let lastW = innerWidth;
   addEventListener('resize', () => { if (Math.abs(innerWidth - lastW) > 80) { lastW = innerWidth; place(); } });
-  if (mobile()) openW('finder'); else { openW('finder'); openW('steady'); }
+  openW('finder');
   dockState();
 }
 </script>
