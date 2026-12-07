@@ -1,0 +1,1 @@
+import{d as Ie,g as O,on as rv}from"./main-IBZUSBCO.js";var m=class e{transform(r,n){return n===`round`?Ie(r??0):O(r??0)}static ɵfac=function(n){return new(n||e)};static ɵpipe=rv({name:`money`,type:e,pure:!0})};export{m as t};
