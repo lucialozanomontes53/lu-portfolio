@@ -3,6 +3,7 @@
 Portfolio interactivo de Lucía Lozano: un escritorio con ventanas que se abren, se mueven y se cierran.
 
 - **Proyectos**: Steady, mi app de finanzas personales (Angular + TypeScript), funcionando dentro de su propia ventana.
+  Unravel, una app para registrar emociones, detectar patrones que se repiten y hacer una pausa antes de reaccionar (Angular + PWA). Se carga desde su despliegue en Vercel: https://unravel-sooty.vercel.app
 - **Vídeos**: gym, montaña y motos.
 - **Sobre mí** y **Mensajes** para contacto.
 

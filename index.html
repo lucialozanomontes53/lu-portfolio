@@ -11,7 +11,7 @@
 <style>
 /* VOICE personal and playful, but tidy like a real OS
    IDEA Lu's own computer: a desktop with windows to open, drag and close
-   PICTURE the desktop itself: wallpaper, icons, Finder, Sobre mí, Steady in its own window, dock
+   PICTURE the desktop itself: wallpaper, icons, Finder, Sobre mí, Steady and Unravel in their own windows, dock
    COLOUR dark: full black with deep blue glows; light: pale sky blue with white windows; steel and ice blues in both
    TYPE system UI for the OS chrome, Archivo wide 800 for big names
    LAYOUT menu bar (language + light/dark), icons left, windows centre, dock bottom; under 760px windows open full screen */
@@ -172,6 +172,11 @@ a{color:inherit}
 </style>
       <div class="wb" style="overflow:hidden"><div class="sw" id="steadybox"></div></div>
     </section>
+
+    <section class="win" id="w-unravel" data-win="unravel" hidden>
+      <div class="tb"><div class="dots"></div><span class="ttl">Unravel</span></div>
+      <div class="wb" style="overflow:hidden"><div class="sw" id="unravelbox" style="background:#faf9f7"></div></div>
+    </section>
   </div>
 
 <style>
@@ -212,11 +217,11 @@ a{color:inherit}
   const T = {
     es: {
       tFinder: 'Proyectos de Lu', tNotes: 'Sobre mí.txt', tMsgs: 'Mensajes · Lu', tVideos: 'Vídeos',
-      aFinder: 'Finder', aVideos: 'Vídeos', aNotes: 'Notas', aMsgs: 'Mensajes', aSteady: 'Steady',
+      aFinder: 'Finder', aVideos: 'Vídeos', aNotes: 'Notas', aMsgs: 'Mensajes', aSteady: 'Steady', aUnravel: 'Unravel',
       close: 'Cerrar', min: 'Minimizar', light: 'Modo claro', dark: 'Modo oscuro', cats: 'Categorías',
       dProjects: 'Proyectos', dVideos: 'Vídeos', dAbout: 'Sobre mí.txt', dAboutShort: 'Sobre mí', dMsgs: 'Mensajes',
       fAll: 'Todo', fCode: 'Código', fVideos: 'Vídeos', nVideos: '3 vídeos', text: 'texto', contact: 'Contacto',
-      fHint: 'Steady es el primero. Aquí irán entrando los siguientes proyectos.',
+      fHint: 'Steady y Unravel son los primeros. Aquí irán entrando los siguientes proyectos.',
       cover: 'portada ilustrada', locale: 'es-ES',
       role: 'Frontend · QA · soporte técnico · Calafell y Barcelona',
       short: 'Hago apps y las pruebo hasta que no se rompen.', more: 'Leer más', less: 'Leer menos',
@@ -235,11 +240,11 @@ a{color:inherit}
     },
     en: {
       tFinder: "Lu's projects", tNotes: 'About me.txt', tMsgs: 'Messages · Lu', tVideos: 'Videos',
-      aFinder: 'Finder', aVideos: 'Videos', aNotes: 'Notes', aMsgs: 'Messages', aSteady: 'Steady',
+      aFinder: 'Finder', aVideos: 'Videos', aNotes: 'Notes', aMsgs: 'Messages', aSteady: 'Steady', aUnravel: 'Unravel',
       close: 'Close', min: 'Minimise', light: 'Light mode', dark: 'Dark mode', cats: 'Categories',
       dProjects: 'Projects', dVideos: 'Videos', dAbout: 'About me.txt', dAboutShort: 'About me', dMsgs: 'Messages',
       fAll: 'All', fCode: 'Code', fVideos: 'Videos', nVideos: '3 videos', text: 'text', contact: 'Contact',
-      fHint: 'Steady is the first one. New projects will land here.',
+      fHint: 'Steady and Unravel are the first ones. New projects will land here.',
       cover: 'illustrated cover', locale: 'en-GB',
       role: 'Frontend · QA · tech support · Calafell and Barcelona',
       short: 'I build apps and test them until they stop breaking.', more: 'Read more', less: 'Read less',
@@ -263,6 +268,7 @@ a{color:inherit}
   const tile = (a, b, inner, id) => `<svg viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="t${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="60" height="60" rx="13.5" fill="url(#t${id})"/>${inner}</svg>`;
   const ICON = {
     steady: i => tile('#3f78b6', '#1e4675', `<circle cx="30" cy="30" r="14" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="26 6 22 6 22 6" transform="rotate(-80 30 30)"/>`, 'st' + i),
+    unravel: i => tile('#6fa3dc', '#1f3f73', `<path d="M41.4 23.4A13.2 13.2 0 1 0 39.6 39c3.6 4.2 7.2 5.4 12 5.4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="30" r="6" fill="#cfe0f5"/>`, 'un' + i),
     notes: i => tile('#e9eef6', '#b9c6da', `<rect x="14" y="16" width="32" height="4" rx="2" fill="#2d5f93"/><rect x="14" y="26" width="32" height="3" rx="1.5" fill="#6d7a90"/><rect x="14" y="34" width="26" height="3" rx="1.5" fill="#6d7a90"/><rect x="14" y="42" width="20" height="3" rx="1.5" fill="#6d7a90"/>`, 'no' + i),
     msgs: i => tile('#6fb0ff', '#2d6fd0', `<path d="M30 15c-10 0-17 6-17 13.5 0 4.2 2.3 8 6 10.4L17 45l8-3.5c1.6.4 3.2.6 5 .6 10 0 17-6 17-13.6S40 15 30 15z" fill="#fff"/>`, 'ms' + i),
     videos: i => tile('#1b2638', '#05080d', `<rect x="10" y="16" width="40" height="28" rx="4" fill="none" stroke="#8bb0d9" stroke-width="3"/><path d="M26 24v12l10-6z" fill="#fff"/>`, 'vd' + i),
@@ -275,6 +281,7 @@ a{color:inherit}
 
   /* ---------- Contenido ---------- */
   const IG = 'https://www.instagram.com/52byluu', TT = 'https://www.tiktok.com/@52byluu', MAIL = 'lucialozanomontes53@gmail.com';
+  const UNRAVEL = 'https://unravel-sooty.vercel.app/#/registro';
   const art = {
     gym: u => `<defs><linearGradient id="gv${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a86c0"/><stop offset="1" stop-color="#06121f"/></linearGradient></defs><rect width="320" height="180" fill="url(#gv${u})"/><rect x="40" y="86" width="240" height="9" rx="4.5" fill="#fff" opacity=".9"/><rect x="58" y="58" width="22" height="64" rx="5" fill="#fff" opacity=".8"/><rect x="240" y="58" width="22" height="64" rx="5" fill="#fff" opacity=".8"/><rect x="84" y="68" width="12" height="44" rx="4" fill="#fff" opacity=".55"/><rect x="224" y="68" width="12" height="44" rx="4" fill="#fff" opacity=".55"/>`,
     montana: u => `<defs><linearGradient id="gm${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a78b8"/><stop offset="1" stop-color="#0a1a33"/></linearGradient></defs><rect width="320" height="180" fill="url(#gm${u})"/><circle cx="236" cy="48" r="16" fill="#cfe0f5" opacity=".85"/><path d="M0 150 70 70 110 112 160 52 230 130 270 96 320 140V180H0z" fill="#1c3f6b"/><path d="M150 64 160 52 172 66 164 64 158 70z" fill="#e9f1fb"/><path d="M0 168 60 122 120 158 190 110 260 156 320 128V180H0z" fill="#0b2140"/><path d="M0 180 80 150 170 176 250 148 320 170V180z" fill="#050d1c"/>`,
@@ -330,13 +337,14 @@ a{color:inherit}
 
   /* ---------- Ventanas ---------- */
   const desk = $('desk');
-  const APP = {finder: 'aFinder', videos: 'aVideos', notes: 'aNotes', msgs: 'aMsgs', steady: 'aSteady'};
+  const APP = {finder: 'aFinder', videos: 'aVideos', notes: 'aNotes', msgs: 'aMsgs', steady: 'aSteady', unravel: 'aUnravel'};
   let z = 10, front = null;
   const focusW = el => { el.style.zIndex = ++z; front = el; $('appname').textContent = t(APP[el.dataset.win]); };
   const openW = id => {
     const el = $('w-' + id); if (!el) return;
     el.hidden = false; focusW(el);
     if (id === 'steady' && !$('steadybox').firstChild) $('steadybox').innerHTML = '<iframe title="Steady" src="steady/index.html"></iframe>';
+    if (id === 'unravel' && !$('unravelbox').firstChild) $('unravelbox').innerHTML = `<iframe title="Unravel" src="${UNRAVEL}"></iframe>`;
     dockState();
   };
   const closeW = el => { el.hidden = true; dockState(); };
@@ -370,6 +378,7 @@ a{color:inherit}
     const set = (id, x, y, w, h) => { const el = $('w-' + id); el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.width = w + 'px'; el.style.height = h + 'px'; };
     const sh = Math.min(H - 110, 760), sw = 400;
     set('steady', Math.max(140, W - sw - Math.max(40, W * .07)), 18, sw, sh);
+    set('unravel', Math.max(120, W - sw - Math.max(40, W * .07) - 60), 48, sw, sh);
     const room = Math.max(420, W - sw - 260);
     set('finder', 140, 40, 470, Math.min(330, H - 160));
     set('videos', 180, 90, Math.min(660, room + 40), Math.min(440, H - 150));
@@ -383,7 +392,8 @@ a{color:inherit}
       {id: 'finder', label: t('dProjects'), ic: () => ICON.folder(0)},
       {id: 'videos', label: t('dVideos'), ic: () => ICON.folder(0, '#2a86c0')},
       {id: 'notes', label: t('dAbout'), ic: ICON.doc},
-      {id: 'steady', label: 'Steady.app', ic: () => ICON.steady('d')}
+      {id: 'steady', label: 'Steady.app', ic: () => ICON.steady('d')},
+      {id: 'unravel', label: 'Unravel.app', ic: () => ICON.unravel('d')}
     ];
     $('dicons').innerHTML = D.map(d => `<button class="dicon" data-open="${d.id}">${d.ic()}<span>${d.label}</span></button>`).join('');
   };
@@ -394,6 +404,7 @@ a{color:inherit}
     const FOLDERS = [{id: 'todo', name: t('fAll'), c: '#5b9be6'}, {id: 'codigo', name: t('fCode'), c: '#3f78b6'}, {id: 'videos', name: t('fVideos'), c: '#2a86c0'}];
     const FILES = [
       {f: 'codigo', open: 'steady', label: 'Steady.app', sub: 'Angular · TypeScript', ic: () => ICON.steady('f')},
+      {f: 'codigo', open: 'unravel', label: 'Unravel.app', sub: 'Angular · PWA', ic: () => ICON.unravel('f')},
       {f: 'videos', open: 'v:gym', label: tr(cats[0].name), sub: t('nVideos'), ic: () => ICON.folder(1, '#2a86c0')},
       {f: 'videos', open: 'v:montana', label: tr(cats[1].name), sub: t('nVideos'), ic: () => ICON.folder(2, '#2f6f9a')},
       {f: 'videos', open: 'v:motos', label: tr(cats[2].name), sub: t('nVideos'), ic: () => ICON.folder(3, '#3d6fd0')},
@@ -415,7 +426,8 @@ a{color:inherit}
       {id: 'notes', t: t('dAboutShort'), ic: ICON.notes},
       {id: 'msgs', t: t('dMsgs'), ic: ICON.msgs},
       {sep: true},
-      {id: 'steady', t: 'Steady', ic: ICON.steady}
+      {id: 'steady', t: 'Steady', ic: ICON.steady},
+      {id: 'unravel', t: 'Unravel', ic: ICON.unravel}
     ];
     $('dock').innerHTML = D.map((d, i) => d.sep ? '<span class="sep"></span>' : `<button class="dk" data-open="${d.id}" aria-label="${d.t}">${d.ic('k' + i)}<span class="tip">${d.t}</span></button>`).join('');
     dockState();
